@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #f8f5ef;
+  --color-forest: #24372e;
+  --color-sage: #e5e9df;
+  --font-display: Georgia, serif;
+}
+body { margin: 0; background: var(--color-paper); color: var(--color-forest); }
+a:focus-visible, button:focus-visible { outline: 3px solid #ae7447; outline-offset: 4px; }
