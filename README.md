@@ -16,9 +16,9 @@ npm run preview
 
 Run npm run format to format source files. Commit the generated package-lock.json after the first verified install.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Connect orbitpixel/towelrr; production branch main; framework Vite; build command npm run build; output directory dist; root directory repository root. Set NODE_VERSION to 22. The public/_redirects file supports client-side routes. The proposed towelrr.pages.dev hostname is subject to availability.
+Connect orbitpixel/towelrr; production branch main; repository root. Use `npx wrangler deploy` for production and `npx wrangler preview` for non-production branches. Wrangler runs `npm run build` via its custom build configuration; leave the dashboard build command empty to avoid duplicate builds. Static assets are served from dist with SPA fallback configured in wrangler.jsonc. Do not add a Pages-style catch-all _redirects rule. Set NODE_VERSION to 22.
 
 ## Scope
 
