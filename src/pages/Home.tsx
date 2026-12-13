@@ -1,31 +1,40 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
-import './home.css';
 
-const products = [
-  { name: 'Ocean Blue', shade: '#397ca8', group: 'Bath towels' },
-  { name: 'Classic Ivory', shade: '#e8e2d4', group: 'Bath towels' },
-  { name: 'Midnight Navy', shade: '#173b65', group: 'Hand towels' },
-  { name: 'Cloud Grey', shade: '#aab9c4', group: 'Hand towels' },
+const collections = [
+  { title: 'Colour collection', image: 1, alt: 'Folded blue, green, white and grey towels' },
+  { title: 'Rolled towels', image: 2, alt: 'Four rolled towels in assorted colours' },
+  { title: 'Everyday essentials', image: 3, alt: 'Stack of four assorted towels' },
+  { title: 'White spa towels', image: 4, alt: 'White towels in a bathroom' },
 ];
-function Towel({ shade }: { shade: string }) {
-  const photo = shade === '#e8e2d4' ? 4 : shade === '#aab9c4' ? 2 : 3;
-  return <img src={import.meta.env.BASE_URL + 'images/hero/towels-' + photo + '.webp'} alt={photo === 4 ? 'White spa towel stack' : 'Assorted coloured towels'} loading="lazy" decoding="async" width={1440} height={960} style={{width:'100%',height:'auto',borderRadius:16,objectFit:'contain'}}/>;
-}
+const imageUrl = (id: number) => import.meta.env.BASE_URL + 'images/hero/towels-' + id + '.webp';
+const button = 'inline-flex items-center justify-center bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700';
+
 export function Home() {
-  const [hero,setHero] = useState(0);
-  const heroImages = ['Colourful folded towel stacks','Rolled towels in four colours','Stacked plush terry towels','White spa towels with greenery','White towels in a minimal bathroom'];
-  const [filter,setFilter] = useState('All');
-  const [featured,setFeatured] = useState(0);
-  return <div className="editorial-home">
-    <section className="editorial-hero">
-      <div><span className="eyebrow">DRY · SOFT · LUXURIOUS</span><h1>Wrap yourself in everyday luxury.</h1><p>Discover the comfort of soft cotton towels, designed for your daily rituals.</p><Link className="shop-pill" to="/collection">Explore collection ↗</Link></div>
-      <div className="hero-art"><img key={hero} src={import.meta.env.BASE_URL + 'images/hero/towels-' + (hero+1) + '.webp'} alt={heroImages[hero]} width={1440} height={960} fetchPriority="high" style={{width:'100%',height:'auto',borderRadius:20,objectFit:'contain'}}/><div className="filter-row"><button aria-label="Previous hero image" onClick={()=>setHero((hero+heroImages.length-1)%heroImages.length)}>←</button><span aria-live="polite">{hero+1} / {heroImages.length}</span><button aria-label="Next hero image" onClick={()=>setHero((hero+1)%heroImages.length)}>→</button></div></div>
+  return <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="my-6 grid items-center bg-neutral-100 md:grid-cols-2">
+      <div className="p-8 sm:p-12 lg:p-16">
+        <p className="mb-4 text-xs font-medium uppercase tracking-widest text-neutral-600">Dry. Soft. Luxurious.</p>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">Everyday comfort, made simple.</h1>
+        <p className="my-6 max-w-md text-base leading-relaxed text-neutral-600">Discover soft cotton towels for your everyday routine.</p>
+        <Link className={button} to="/collection">Explore collection</Link>
+      </div>
+      <img src={imageUrl(1)} alt={collections[0].alt} width={1440} height={960} fetchPriority="high" className="h-auto w-full object-contain"/>
     </section>
-    <section className="editorial-section"><h2>Bestsellers</h2><p className="section-note">Collection preview · Assorted towel photography</p><div className="bestseller-grid">{products.map(p=><article key={p.name}><div className="product-art"><Towel shade={p.shade}/><Link className="shop-pill" to="/collection">Explore ↗</Link></div><h3>{p.name}</h3><p>{p.group}</p></article>)}</div></section>
-    <section className="editorial-section"><h2>Rediscover comfort</h2><p className="section-note">Made for everyday moments</p><div className="editorial-mosaic"><div className="mosaic-tall"><h3>Softness, naturally.</h3><Towel shade="#e8e2d4"/><Link to="/collection" className="shop-pill">Discover cotton</Link></div><div className="mosaic-circle"><Towel shade="#397ca8"/></div><div className="mosaic-small">{products.map(p=><Link key={p.name} to="/collection" aria-label={p.name}><Towel shade={p.shade}/></Link>)}</div><div className="mosaic-tall mosaic-dark"><h3>Make every bath a ritual.</h3><Towel shade="#aab9c4"/><Link to="/collection" className="shop-pill">Explore towels</Link></div></div></section>
-    <section className="editorial-section"><h2>Discover our popular products</h2><div className="filter-row">{['All','Bath towels','Hand towels'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="popular-row">{products.filter(p=>filter==='All'||p.group===filter).map(p=><Link key={p.name} to="/collection"><div className="capsule" style={{backgroundColor:p.shade+'33'}}><Towel shade={p.shade}/></div><h3>{p.name}</h3></Link>)}</div></section>
-    <section className="journal-banner"><span className="eyebrow">THE TOWELRR JOURNAL</span><h2>Little rituals. Lasting comfort.</h2><p>Discover our approach to everyday essentials.</p><Link to="/about" className="shop-pill">Our story ↗</Link></section>
-    <section className="editorial-section featured"><h2>For you</h2><div className="featured-art"><Towel shade={products[featured].shade}/><h3>{products[featured].name}</h3></div><div className="filter-row"><button onClick={()=>setFeatured((featured+products.length-1)%products.length)} aria-label="Previous collection">←</button><span aria-live="polite">{featured+1} / {products.length}</span><button onClick={()=>setFeatured((featured+1)%products.length)} aria-label="Next collection">→</button></div><Link to="/collection" className="shop-pill">View collection</Link></section>
+    <section className="py-12 sm:py-16">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Explore our collection</h2><p className="mt-2 text-sm text-neutral-600">Find your everyday essentials.</p></div><Link to="/collection" className="text-sm font-medium underline underline-offset-4">View all</Link></div>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
+        {collections.map(item => <Link key={item.image} to="/collection" className="group block">
+          <div className="overflow-hidden bg-neutral-100"><img src={imageUrl(item.image)} alt={item.alt} width={1440} height={960} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-contain transition duration-300 group-hover:scale-105 motion-reduce:transform-none"/></div>
+          <h3 className="mt-4 text-sm font-medium sm:text-base">{item.title}</h3><p className="mt-1 text-sm text-neutral-600">Explore collection</p>
+        </Link>)}
+      </div>
+    </section>
+    <section className="grid border-y border-neutral-200 py-8 text-center sm:grid-cols-3 sm:divide-x sm:divide-neutral-200">
+      {['Soft cotton','Everyday absorbency','Timeless colours'].map(label => <p key={label} className="px-4 py-3 text-sm font-medium">{label}</p>)}
+    </section>
+    <section className="my-12 grid items-center bg-neutral-100 md:grid-cols-2 sm:my-16">
+      <img src={imageUrl(5)} alt="White folded towels in a bright bathroom" width={1440} height={960} loading="lazy" decoding="async" className="h-auto w-full"/>
+      <div className="p-8 sm:p-12"><h2 className="text-3xl font-semibold tracking-tight">Make room for comfort.</h2><p className="my-5 text-neutral-600">Simple essentials for a more comfortable everyday.</p><Link to="/about" className={button}>Our story</Link></div>
+    </section>
   </div>;
 }
