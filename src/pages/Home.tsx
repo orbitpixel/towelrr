@@ -19,12 +19,14 @@ function Towel({ shade }: { shade: string }) {
   </svg>;
 }
 export function Home() {
+  const [hero,setHero] = useState(0);
+  const heroImages = ['Colourful folded towel stacks','Rolled towels in four colours','Stacked plush terry towels','White spa towels with greenery','White towels in a minimal bathroom'];
   const [filter,setFilter] = useState('All');
   const [featured,setFeatured] = useState(0);
   return <div className="editorial-home">
     <section className="editorial-hero">
       <div><span className="eyebrow">DRY · SOFT · LUXURIOUS</span><h1>Wrap yourself in everyday luxury.</h1><p>Discover the comfort of soft cotton towels, designed for your daily rituals.</p><Link className="shop-pill" to="/collection">Explore collection ↗</Link></div>
-      <div className="hero-art"><Towel shade="#397ca8"/></div>
+      <div className="hero-art"><img key={hero} src={import.meta.env.BASE_URL + 'images/hero/towels-' + (hero+1) + '.webp'} alt={heroImages[hero]} width={1440} height={960} fetchPriority="high" style={{width:'100%',height:'auto',borderRadius:20,objectFit:'contain'}}/><div className="filter-row"><button aria-label="Previous hero image" onClick={()=>setHero((hero+heroImages.length-1)%heroImages.length)}>←</button><span aria-live="polite">{hero+1} / {heroImages.length}</span><button aria-label="Next hero image" onClick={()=>setHero((hero+1)%heroImages.length)}>→</button></div></div>
     </section>
     <section className="editorial-section"><h2>Bestsellers</h2><p className="section-note">Collection preview · Illustrative products</p><div className="bestseller-grid">{products.map(p=><article key={p.name}><div className="product-art"><Towel shade={p.shade}/><Link className="shop-pill" to="/collection">Explore ↗</Link></div><h3>{p.name}</h3><p>{p.group}</p></article>)}</div></section>
     <section className="editorial-section"><h2>Rediscover comfort</h2><p className="section-note">Made for everyday moments</p><div className="editorial-mosaic"><div className="mosaic-tall"><h3>Softness, naturally.</h3><Towel shade="#e8e2d4"/><Link to="/collection" className="shop-pill">Discover cotton</Link></div><div className="mosaic-circle"><Towel shade="#397ca8"/></div><div className="mosaic-small">{products.map(p=><Link key={p.name} to="/collection" aria-label={p.name}><Towel shade={p.shade}/></Link>)}</div><div className="mosaic-tall mosaic-dark"><h3>Make every bath a ritual.</h3><Towel shade="#aab9c4"/><Link to="/collection" className="shop-pill">Explore towels</Link></div></div></section>
